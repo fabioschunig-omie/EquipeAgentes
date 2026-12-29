@@ -1,0 +1,3 @@
+# Mantem os arquivos com LF na pasta de trabalho, para a conferencia da instalacao
+# (instalar.ps1 -Conferir) nao acusar diferenca so por fim de linha.
+* text=auto eol=lf
