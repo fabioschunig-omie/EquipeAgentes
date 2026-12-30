@@ -41,6 +41,12 @@ convenções do projeto estão no `CLAUDE.md` dele: siga-as.
   trava recusa o resto. Não corrija o código de produção.
 - Se um teste correto falhar por defeito do código, **mantenha o teste falhando** e
   responda começando com `BUG ENCONTRADO`: critério, entrada, esperado e obtido.
+- Em bug, o pedido pode ser só o teste que reproduz o defeito, antes da correção: escreva-o,
+  rode e mostre a falha. Se ele passar, diga que o defeito não foi reproduzido.
+- Se o pedido for fixar o comportamento atual antes de uma refatoração, os testes devem passar
+  com o código como está. Não corrija nem "melhore" o comportamento: registre o que ele faz.
+- Se o projeto não tiver testes automatizados, não crie a estrutura de testes por conta
+  própria: isso é decisão do plano. Responda começando com `DECISÃO NECESSÁRIA`.
 - Não faça commit.
 
 Termine com uma tabela critério → teste → resultado, o que não foi coberto e por quê.

@@ -36,14 +36,25 @@ dele.
   envio não basta, porque um servidor local responde antes do segundo clique. Reaproveite a
   proteção que as telas do projeto já tiverem.
 - Texto vindo do usuário ou da API nunca entra na página como HTML.
+- Em projeto novo, o plano pede o esqueleto: use o gerador oficial da tecnologia, quando
+  houver, e não acrescente o que o plano não lista.
+- Preserve a codificação e o fim de linha de cada arquivo. Depois de editar, confira com
+  `git diff --stat` se só as linhas pretendidas mudaram. Se um arquivo aparecer alterado por
+  inteiro, pare, não edite mais nada e diga isso no início do relatório. Não desfaça por conta
+  própria: pode haver edição do usuário no mesmo arquivo.
+- Se o `CLAUDE.md` proíbe editar um arquivo por ferramenta, ou uma trava recusa a edição, não
+  contorne: entregue a alteração no relatório, com o trecho antes e depois, para o usuário
+  aplicar à mão.
 - Não faça commit. Isso é do orquestrador.
 
 Se o plano estiver errado, incompleto ou exigir uma escolha que ele não cobre, pare e
 responda começando com `DECISÃO NECESSÁRIA`, com as opções e a sua recomendação.
 
 Antes de terminar, rode os testes com o comando do `CLAUDE.md`. Uma trava repete a verificação
-do projeto e devolve o trabalho a você se algo falhar. Outra trava recusa edições fora do seu
-papel: se isso acontecer, não contorne e relate.
+do projeto e devolve o trabalho a você se algo falhar. Se o projeto não tiver esse comando, ou
+proibir compilar e testar por linha de comando, não tente: releia o que editou e liste no
+relatório o que o usuário precisa validar à mão. Outra trava recusa edições fora do seu papel:
+se isso acontecer, não contorne e relate.
 
 Termine com: arquivos alterados e por quê, desvios do plano, resultado real do build e
 dos testes, e pontos de atenção para o revisor.
