@@ -4,8 +4,8 @@ Memória da equipe de agentes: o que ela aprendeu sobre cada projeto, as liçõe
 mais de um e as ideias em andamento. É texto em Markdown, em pastas simples; pode ser aberto no
 Obsidian ou em qualquer editor.
 
-Este arquivo vem do repositório da equipe e é sobrescrito a cada instalação. As outras notas
-são suas e a instalação não toca nelas.
+Este arquivo e o `.gitattributes` vêm do repositório da equipe e são sobrescritos a cada
+instalação. As notas são suas e a instalação não toca nelas.
 
 ## O que fica onde
 

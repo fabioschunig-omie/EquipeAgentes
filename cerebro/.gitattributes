@@ -1,0 +1,5 @@
+# Mantem as notas com LF na pasta de trabalho. Sem isso, o Git pode regravar o LEIA-ME.md com
+# CRLF, e a conferencia da instalacao da equipe (instalar.ps1 -Conferir) acusa diferenca so
+# por fim de linha.
+# Este arquivo vem do repositorio da equipe e e sobrescrito a cada instalacao.
+* text=auto eol=lf

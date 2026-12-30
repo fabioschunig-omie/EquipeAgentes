@@ -44,7 +44,7 @@ Sem o `.claude/equipe.json`, os agentes da equipe não editam nenhum arquivo do 
 | `skills/equipe` | `.claude\skills\equipe` | A skill `/equipe` |
 | `agents` | `.claude\agents` | `investigador`, `planejador`, `designer`, `desenvolvedor`, `testador` e `revisor` |
 | `equipe` | `.claude\equipe` | Travas, captura de tela e o modelo de `equipe.json` |
-| `cerebro` | pasta do cérebro | O `LEIA-ME.md` do cérebro e o `preferencias.md` inicial |
+| `cerebro` | pasta do cérebro | O `LEIA-ME.md` e o `.gitattributes` do cérebro, e o `preferencias.md` inicial |
 | `testes` | não é instalada | Teste das travas |
 
 O `investigador`, o `planejador` e o `revisor` não têm ferramenta de edição. Os outros três têm
@@ -99,7 +99,12 @@ instalação estiver diferente do repositório, o que acontece quando alguém ed
 registrada ou, na primeira vez, `Cerebro` ao lado deste repositório.
 
 No cérebro, a instalação cria as pastas e o `preferencias.md` que faltarem, sobrescreve só o
-`LEIA-ME.md` e inicia um repositório Git, se ainda não houver. As notas nunca são alteradas.
+`LEIA-ME.md` e o `.gitattributes`, e inicia um repositório Git, se ainda não houver. As notas
+nunca são alteradas.
+
+O `.gitattributes` mantém os arquivos do cérebro com LF na pasta de trabalho. Sem ele, um Git
+com `core.autocrlf=true` regrava o `LEIA-ME.md` com CRLF ao trocar de branch ou clonar, e a
+conferência, que compara por hash, acusa diferença só por fim de linha.
 
 Sessões do Claude Code já abertas podem continuar com a versão anterior: abra uma sessão nova
 depois de instalar.

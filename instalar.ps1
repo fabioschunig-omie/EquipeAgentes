@@ -5,7 +5,8 @@
 #   .\instalar.ps1 -Conferir          so compara; sai com 1 se a instalacao estiver diferente do repositorio
 #   .\instalar.ps1 -Cerebro <pasta>   instala e passa a usar essa pasta como cerebro
 # So toca nos arquivos listados aqui: outros agentes e skills do usuario ficam como estao.
-# No cerebro, so o LEIA-ME.md e sobrescrito: as notas sao do usuario e nunca sao alteradas aqui.
+# No cerebro, so o LEIA-ME.md e o .gitattributes sao sobrescritos: as notas sao do usuario e
+# nunca sao alteradas aqui.
 param([switch]$Conferir, [string]$Cerebro)
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object Text.UTF8Encoding($false)
@@ -72,6 +73,8 @@ foreach ($relativo in $aposentados) {
     Write-Situacao 'removido (aposentado)' $alvo
 }
 
+# Todo arquivo da pasta cerebro vai para o cerebro, inclusive o .gitattributes, que fixa o fim
+# de linha em LF para a comparacao por hash nao acusar diferenca depois que o Git regrava um arquivo.
 foreach ($arquivo in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'cerebro') -File) {
     $alvo = Join-Path $Cerebro $arquivo.Name
     if (($soSeFaltar -contains $arquivo.Name) -and (Test-Path -LiteralPath $alvo)) {
